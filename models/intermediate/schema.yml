@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_orders_enriched
+    description: Urgent orders enriched with customer attributes
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests: [not_null]
+      - name: order_priority
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['1-URGENT']
+      - name: total_price
+        data_tests: [not_null]
